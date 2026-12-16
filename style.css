@@ -1,0 +1,1330 @@
+
+/* ========================================
+   01. 기본 설정
+======================================== */
+
+:root {
+  --background: #101010;
+  --surface: #181818;
+  --point: #c6ff00;
+  --white: #f5f5f5;
+  --gray: #999999;
+  --border: #333333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  background: var(--background);
+  color: var(--white);
+  font-family: "Pretendard", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--point);
+  color: #101010;
+}
+
+
+/* ========================================
+   02. 상단 헤더
+======================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  width: 100%;
+  min-height: 80px;
+  padding: 18px 6%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  background: rgba(16, 16, 16, 0.95);
+  backdrop-filter: blur(15px);
+
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.logo span {
+  color: var(--point);
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navigation a {
+  position: relative;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.navigation a:hover {
+  color: var(--point);
+}
+
+.navigation a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--point);
+  transition: width 0.3s;
+}
+
+.navigation a:hover::after {
+  width: 100%;
+}
+
+.header-button {
+  padding: 12px 20px;
+  border: 1px solid var(--point);
+
+  color: var(--point);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+
+  transition: 0.3s;
+}
+
+.header-button:hover {
+  background: var(--point);
+  color: #101010;
+}
+
+
+/* ========================================
+   03. 메인 배너
+======================================== */
+
+.hero {
+  min-height: 680px;
+  padding: 70px 6%;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr)
+                         minmax(0, 1fr);
+  align-items: center;
+  gap: 50px;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(198, 255, 0, 0.07),
+      transparent 50%
+    ),
+    #101010;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  animation: fadeUp 0.8s ease both;
+}
+
+.eyebrow {
+  color: var(--point);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7.2vw, 125px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  margin-bottom: 32px;
+}
+
+.hero h1 span {
+  color: var(--point);
+}
+
+.hero-description {
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 36px;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px 30px;
+
+  background: var(--point);
+  color: #101010;
+  border: 1px solid var(--point);
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  transition: 0.3s ease;
+}
+
+.primary-button:hover {
+  background: transparent;
+  color: var(--point);
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 8px 30px rgba(198, 255, 0, 0.12);
+}
+
+
+/* 메인 이미지 기본 설정 */
+
+.hero-image {
+  position: relative;
+  min-height: 540px;
+
+  overflow: hidden;
+  border: 1px solid #444;
+
+  background-color: #252525;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+.hero-number {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+
+  color: var(--point);
+  font-size: 12px;
+  letter-spacing: 2px;
+
+  z-index: 2;
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 32px;
+  left: 32px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  z-index: 2;
+}
+
+
+/* ========================================
+   04. 섹션 공통 디자인
+======================================== */
+
+.style-section,
+.scanner-section,
+.recommend-section {
+  padding: 100px 6%;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.section-heading h2,
+.about-section h2 {
+  font-size: clamp(32px, 5vw, 70px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+
+/* ========================================
+   05. 패션 스타일 카드
+======================================== */
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.style-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+
+  transition: 0.35s ease;
+}
+
+.style-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--point);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.style-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+
+  background-color: #262626;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+.style-image::after {
+  display: none;
+}
+
+.style-card:hover .style-image {
+  filter: brightness(1.15);
+  transform: scale(1.035);
+}
+
+.style-info {
+  position: relative;
+  padding: 24px 20px;
+  background: var(--surface);
+}
+
+.style-info > span {
+  color: var(--point);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.style-info h3 {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin: 5px 0;
+}
+
+.style-info p {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+
+/* ========================================
+   06. AI 분석 영역
+======================================== */
+
+.scanner-section {
+  background: #141414;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.scanner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr)
+                         minmax(0, 1fr);
+  gap: 24px;
+}
+
+.camera-panel,
+.result-panel {
+  min-width: 0;
+  padding: 28px;
+
+  background: #101010;
+  border: 1px solid var(--border);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 18px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+#cameraStatus {
+  color: var(--gray);
+}
+
+#cameraStatus::before {
+  content: "●";
+  margin-right: 6px;
+}
+
+
+/* 카메라 화면 */
+
+.camera-view {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  background: #191919;
+  border: 1px solid #333;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+#cameraPlaceholder {
+  position: relative;
+  text-align: center;
+  color: var(--gray);
+}
+
+#cameraPlaceholder p:first-child {
+  font-size: 70px;
+  font-weight: 200;
+  line-height: 1;
+
+  color: var(--point);
+  margin-bottom: 20px;
+}
+
+#cameraPlaceholder span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+#cameraPlaceholder p:last-child {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.camera-view canvas,
+.camera-view video,
+#uploadedImage {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* ========================================
+   07. AI 스캔 애니메이션
+======================================== */
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: var(--point);
+
+  box-shadow:
+    0 0 12px var(--point),
+    0 0 30px var(--point);
+
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.camera-view.scanning .scan-line {
+  opacity: 1;
+  animation: scan 2.5s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+
+  50% {
+    top: calc(100% - 2px);
+  }
+
+  100% {
+    top: 0;
+  }
+}
+
+
+/* ========================================
+   08. 카메라 버튼
+======================================== */
+
+.camera-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.camera-buttons button,
+.upload-button,
+#resetBtn {
+  min-height: 46px;
+  padding: 12px 18px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  border: 1px solid #444;
+  background: transparent;
+  color: var(--white);
+
+  text-align: center;
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.camera-buttons button,
+.upload-button {
+  flex: 1 1 auto;
+}
+
+#startBtn {
+  background: var(--point);
+  border-color: var(--point);
+  color: #101010;
+}
+
+#startBtn:hover:not(:disabled) {
+  background: #dcff65;
+
+  box-shadow:
+    0 0 20px rgba(198, 255, 0, 0.2);
+}
+
+#stopBtn:hover:not(:disabled),
+.upload-button:hover,
+#resetBtn:hover {
+  color: var(--point);
+  border-color: var(--point);
+}
+
+
+/* ========================================
+   09. AI 분석 결과
+======================================== */
+
+.result-panel .eyebrow {
+  margin-bottom: 12px;
+}
+
+#resultTitle {
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+
+  color: var(--point);
+  margin-bottom: 15px;
+}
+
+#resultDescription {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.result-item {
+  margin-bottom: 25px;
+}
+
+.result-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 10px;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.result-label span:last-child {
+  color: var(--point);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 7px;
+
+  background: #2b2b2b;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #779900,
+      #c6ff00
+    );
+
+  box-shadow:
+    0 0 10px rgba(198, 255, 0, 0.4);
+
+  transition: width 0.4s ease;
+}
+
+#resetBtn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+
+/* ========================================
+   10. 추천 코디
+======================================== */
+
+.recommend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.recommend-card {
+  min-width: 0;
+  padding-bottom: 24px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+
+  transition: 0.3s;
+}
+
+.recommend-card:hover {
+  border-color: var(--point);
+  transform: translateY(-5px);
+}
+
+.recommend-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+
+  background-color: #252525;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  margin-bottom: 20px;
+}
+
+.recommend-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recommend-card > span {
+  display: block;
+
+  color: var(--point);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  margin: 0 20px 8px;
+}
+
+.recommend-card h3 {
+  font-size: 25px;
+  font-weight: 900;
+  margin: 0 20px 8px;
+}
+
+.recommend-card p {
+  font-size: 13px;
+  color: var(--gray);
+  margin: 0 20px;
+}
+
+
+/* ========================================
+   11. 서비스 소개
+======================================== */
+
+.about-section {
+  padding: 100px 6%;
+  text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(198, 255, 0, 0.08),
+      transparent 65%
+    ),
+    #141414;
+
+  border-top: 1px solid var(--border);
+}
+
+.about-section > p:not(.eyebrow) {
+  max-width: 580px;
+  margin: 25px auto 35px;
+
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 2;
+}
+
+
+/* ========================================
+   12. 하단 푸터
+======================================== */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+
+  padding: 40px 6%;
+
+  border-top: 1px solid var(--border);
+  background: #0a0a0a;
+}
+
+.footer p {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.footer > a:last-child {
+  color: var(--point);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* ========================================
+   13. 애니메이션
+======================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   14. 스크롤바
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--point);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--point);
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   15. 태블릿 반응형
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .navigation {
+    gap: 18px;
+  }
+
+  .hero {
+    min-height: auto;
+    gap: 30px;
+  }
+
+  .hero-image {
+    min-height: 440px;
+  }
+
+  .style-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scanner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .camera-panel,
+  .result-panel {
+    padding: 24px;
+  }
+
+}
+
+
+/* ========================================
+   16. 모바일 반응형
+======================================== */
+
+@media (max-width: 600px) {
+
+  .header {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .navigation {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .navigation a {
+    font-size: 10px;
+  }
+
+  .header-button {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 5% 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(45px, 12vw, 75px);
+  }
+
+  .hero-image {
+    min-height: 380px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .style-section,
+  .scanner-section,
+  .recommend-section,
+  .about-section {
+    padding: 60px 5%;
+  }
+
+  .style-grid {
+    gap: 12px;
+  }
+
+  .style-info {
+    padding: 15px;
+  }
+
+  .style-info h3 {
+    font-size: 21px;
+  }
+
+  .style-info p {
+    font-size: 11px;
+  }
+
+  .recommend-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .camera-panel,
+  .result-panel {
+    padding: 18px;
+  }
+
+  .camera-buttons {
+    gap: 8px;
+  }
+
+  .camera-buttons button,
+  .upload-button {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+
+/* ========================================
+   17. 실제 패션 이미지 설정
+
+   이미지가 덮어쓰이지 않도록
+   반드시 CSS 가장 마지막에 배치
+======================================== */
+
+
+/* 메인 배너 */
+
+.hero-image {
+  background-image:
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.65),
+      transparent 60%
+    ),
+    url("https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=1200&auto=format&fit=crop&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* STREET - 스트릿 */
+
+.street .style-image {
+  background-image:
+    url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=800&auto=format&fit=crop&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* GRUNGE - 그런지 */
+
+.grunge .style-image {
+  background-image:
+    url("https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=800&auto=format&fit=crop&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* MINIMAL - 미니멀 */
+
+.minimal .style-image {
+  background-image:
+    url("https://images.unsplash.com/photo-1516826957135-700dedea698c?w=800&auto=format&fit=crop&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* CLASSIC - 클래식 */
+
+.classic .style-image {
+  background-image:
+    url("https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&auto=format&fit=crop&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* ========================================
+   18. 추천 코디 이미지
+======================================== */
+
+.recommend-card:nth-child(1) .recommend-image {
+  background-image:
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&auto=format&fit=crop&q=85");
+}
+
+.recommend-card:nth-child(2) .recommend-image {
+  background-image:
+    url("https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&auto=format&fit=crop&q=85");
+}
+
+.recommend-card:nth-child(3) .recommend-image {
+  background-image:
+    url("https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=800&auto=format&fit=crop&q=85");
+}
+
+.recommend-image {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#startBtn,
+#stopBtn {
+  display: none !important;
+}
+.camera-buttons {
+  display: flex;
+}
+
+.upload-button {
+  width: 100%;
+  flex: 1;
+  text-align: center;
+}
+
+
+/* 사진 업로드 전체 영역 */
+
+.upload-wrapper {
+  width: 100%;
+  flex: 1;
+}
+
+/* 사진 업로드 버튼 */
+
+.upload-bar {
+  display: flex;
+  width: 100%;
+  height: 56px;
+  background: #111;
+  border: 1px solid #454545;
+  box-sizing: border-box;
+}
+
+.upload-bar .upload-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0 48px;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 오른쪽 화살표 버튼 */
+
+#photoToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 화살표 모양 */
+
+.photo-arrow {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+/* 화살표 회전 */
+
+#photoToggle.active .photo-arrow {
+  transform: translateY(3px) rotate(225deg);
+}
+
+/* 선택 시트 기본 상태 */
+
+.photo-sheet {
+  width: 100%;
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  background: #191919;
+  box-sizing: border-box;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease,
+    visibility 0.4s;
+}
+
+/* 선택 시트 열기 */
+
+.photo-sheet.active {
+  max-height: 450px;
+  opacity: 1;
+  visibility: visible;
+  overflow-y: auto;
+  border: 1px solid #454545;
+  border-top: none;
+}
+
+/* 선택 시트 제목 */
+
+.photo-sheet h3 {
+  margin: 18px 14px 8px;
+  color: #c6ff00;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.photo-sheet p {
+  margin: 0 14px 12px;
+  color: #999;
+  font-size: 12px;
+}
+
+/* 사진 배치 */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px;
+}
+
+/* 임시 사진 영역 */
+
+.photo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  background: #252525;
+  border: 1px solid #444;
+  color: #888;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.photo-box:hover {
+  border-color: #c6ff00;
+}
+
+
+/* 패션 사진 배치 */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+
+/* 사진 선택 버튼 */
+
+.photo-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
+  padding: 0 !important;
+  margin: 0;
+  overflow: hidden;
+  background: #222;
+  border: 2px solid transparent !important;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* 사진 이미지 */
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* 마우스를 올렸을 때 */
+
+.photo-item:hover {
+  border-color: #c6ff00 !important;
+}
+
+.photo-item:hover img {
+  transform: scale(1.05);
+}
+
+/* 선택한 이미지 테두리 */
+
+.photo-item.selected {
+  border-color: #c6ff00 !important;
+}
+
+/* 선택 시트 스크롤 */
+
+.photo-sheet.active {
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.photo-sheet::-webkit-scrollbar {
+  width: 5px;
+}
+
+.photo-sheet::-webkit-scrollbar-thumb {
+  background: #c6ff00;
+}
+
+.photo-sheet::-webkit-scrollbar-track {
+  background: #222;
+}

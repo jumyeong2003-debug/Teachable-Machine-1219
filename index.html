@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>FINDER. | AI Fashion Finder</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+<!-- TensorFlow.js -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+
+<!-- Teachable Machine -->
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js" defer></script>
+
+<!-- JavaScript -->
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header class="header">
+
+    <a href="#home" class="logo">
+      FINDER<span>.</span>
+    </a>
+
+    <nav class="navigation">
+      <a href="#home">HOME</a>
+      <a href="#styles">STYLE</a>
+      <a href="#scanner">AI SCAN</a>
+      <a href="#recommend">RECOMMEND</a>
+    </nav>
+
+    <a href="#scanner" class="header-button">
+      START SCAN ↗
+    </a>
+
+  </header>
+
+
+  <main>
+
+    <!-- 01. 메인 배너 -->
+    <section id="home" class="hero">
+
+      <div class="hero-content">
+
+        <p class="eyebrow">
+          AI POWERED FASHION EXPERIENCE
+        </p>
+
+        <h1>
+          FIND YOUR<br>
+          <span>OWN STYLE.</span>
+        </h1>
+
+        <p class="hero-description">
+          AI가 발견하는 당신만의 패션 스타일.<br>
+          당신의 스타일을 분석하고 새로운 코디를 발견하세요.
+        </p>
+
+        <a href="#scanner" class="primary-button">
+          START AI ANALYSIS ↗
+        </a>
+
+      </div>
+
+      <div class="hero-image">
+        <span class="hero-number">01 / 04</span>
+        <span class="hero-caption">
+          BE YOURSELF. FIND YOUR STYLE.
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- 02. 패션 스타일 소개 -->
+    <section id="styles" class="style-section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">01 / STYLE CATEGORY</p>
+
+        <h2>EXPLORE STYLES.</h2>
+
+        <p>
+          AI가 분석하는 네 가지 패션 스타일을 만나보세요.
+        </p>
+
+      </div>
+
+      <div class="style-grid">
+
+        <!-- 스트릿 -->
+        <article class="style-card street">
+
+          <div class="style-image"></div>
+
+          <div class="style-info">
+            <span>01</span>
+            <h3>STREET</h3>
+            <p>자유로운 실루엣과 개성 있는 스타일</p>
+          </div>
+
+        </article>
+
+
+        <!-- 그런지 -->
+        <article class="style-card grunge">
+
+          <div class="style-image"></div>
+
+          <div class="style-info">
+            <span>02</span>
+            <h3>GRUNGE</h3>
+            <p>거칠고 반항적인 빈티지 스타일</p>
+          </div>
+
+        </article>
+
+
+        <!-- 미니멀 -->
+        <article class="style-card minimal">
+
+          <div class="style-image"></div>
+
+          <div class="style-info">
+            <span>03</span>
+            <h3>MINIMAL</h3>
+            <p>간결하고 정제된 실루엣</p>
+          </div>
+
+        </article>
+
+
+        <!-- 클래식 -->
+        <article class="style-card classic">
+
+          <div class="style-image"></div>
+
+          <div class="style-info">
+            <span>04</span>
+            <h3>CLASSIC</h3>
+            <p>시간이 지나도 변하지 않는 스타일</p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- 03. AI 패션 분석 -->
+    <section id="scanner" class="scanner-section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">02 / AI STYLE SCANNER</p>
+
+        <h2>WHAT'S YOUR STYLE?</h2>
+
+        <p>
+          카메라를 실행하거나 사진을 업로드하여
+          당신의 패션 스타일을 분석하세요.
+        </p>
+
+      </div>
+
+      <div class="scanner-grid">
+
+        <!-- 왼쪽 카메라 영역 -->
+        <div class="camera-panel">
+
+          <div class="panel-header">
+            <span>LIVE CAMERA</span>
+            <span id="cameraStatus">OFFLINE</span>
+          </div>
+
+          <div id="webcam-container" class="camera-view">
+
+            <div id="cameraPlaceholder">
+              <p>+</p>
+              <span>CAMERA PREVIEW</span>
+              <p>카메라를 실행해 주세요.</p>
+            </div>
+
+            <img id="uploadedImage"
+                 alt="업로드한 패션 이미지"
+                 hidden>
+
+            <div class="scan-line"></div>
+
+          </div>
+
+          <div class="camera-buttons">
+
+            <button type="button" id="startBtn">
+              카메라 실행
+            </button>
+
+            <button type="button" id="stopBtn" disabled>
+              카메라 종료
+            </button>
+
+
+<div class="upload-wrapper">
+
+  <div class="upload-bar">
+
+    <label for="imageUpload" class="upload-button">
+      사진 업로드
+    </label>
+
+    <button type="button"
+            id="photoToggle"
+            aria-label="사진 선택 시트 열기"
+            aria-expanded="false"
+            aria-controls="photoSheet">
+      <span class="photo-arrow"></span>
+    </button>
+
+  </div>
+
+  <!-- 사진 선택 시트 -->
+  <div id="photoSheet" class="photo-sheet">
+
+    <h3>SELECT YOUR STYLE</h3>
+
+    <p>분석할 사진을 선택해 주세요.</p>
+
+  <div id="photoGrid" class="photo-grid"></div>
+
+  </div>
+
+</div>
+
+
+            <input type="file"
+                   id="imageUpload"
+                   accept="image/*"
+                   hidden>
+
+          </div>
+
+        </div>
+
+
+        <!-- 오른쪽 분석 결과 -->
+        <div class="result-panel">
+
+          <p class="eyebrow">ANALYSIS RESULT</p>
+
+          <h3 id="resultTitle">READY TO SCAN</h3>
+
+          <p id="resultDescription" aria-live="polite">
+            아직 분석된 스타일이 없습니다.
+          </p>
+
+
+          <!-- 스트릿 분석 확률 -->
+          <div class="result-item">
+
+            <div class="result-label">
+              <span>STREET</span>
+              <span id="streetPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="streetBar" class="progress-fill"></div>
+            </div>
+
+          </div>
+
+
+          <!-- 그런지 분석 확률 -->
+          <div class="result-item">
+
+            <div class="result-label">
+              <span>GRUNGE</span>
+              <span id="grungePercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="grungeBar" class="progress-fill"></div>
+            </div>
+
+          </div>
+
+
+          <!-- 미니멀 분석 확률 -->
+          <div class="result-item">
+
+            <div class="result-label">
+              <span>MINIMAL</span>
+              <span id="minimalPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="minimalBar" class="progress-fill"></div>
+            </div>
+
+          </div>
+
+
+          <!-- 클래식 분석 확률 -->
+          <div class="result-item">
+
+            <div class="result-label">
+              <span>CLASSIC</span>
+              <span id="classicPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="classicBar" class="progress-fill"></div>
+            </div>
+
+          </div>
+
+          <button type="button" id="resetBtn">
+            다시 분석하기
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 04. 추천 코디 -->
+    <section id="recommend" class="recommend-section">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">03 / RECOMMENDED LOOKS</p>
+
+        <h2>DISCOVER YOUR LOOK.</h2>
+
+        <p id="recommendDescription">
+          AI 분석을 완료하면 어울리는 코디를 추천해 드립니다.
+        </p>
+
+      </div>
+
+      <div id="recommendList" class="recommend-grid">
+
+        <article class="recommend-card">
+          <div class="recommend-image"></div>
+          <span>LOOK 01</span>
+          <h3>YOUR STYLE</h3>
+          <p>분석 후 추천 코디가 표시됩니다.</p>
+        </article>
+
+        <article class="recommend-card">
+          <div class="recommend-image"></div>
+          <span>LOOK 02</span>
+          <h3>YOUR STYLE</h3>
+          <p>분석 후 추천 코디가 표시됩니다.</p>
+        </article>
+
+        <article class="recommend-card">
+          <div class="recommend-image"></div>
+          <span>LOOK 03</span>
+          <h3>YOUR STYLE</h3>
+          <p>분석 후 추천 코디가 표시됩니다.</p>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- 05. 서비스 소개 -->
+    <section class="about-section">
+
+      <p class="eyebrow">04 / ABOUT FINDER</p>
+
+      <h2>FASHION MEETS AI.</h2>
+
+      <p>
+        FINDER는 Teachable Machine을 활용하여
+        사용자의 패션 스타일을 분석하는 웹사이트입니다.
+        인공지능을 통해 자신의 스타일을 발견하고
+        새로운 패션을 경험해 보세요.
+      </p>
+
+      <a href="#scanner" class="primary-button">
+        FIND MY STYLE ↗
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <!-- 하단 푸터 -->
+  <footer class="footer">
+
+    <a href="#home" class="logo">
+      FINDER<span>.</span>
+    </a>
+
+    <p>AI FASHION CLASSIFICATION PROJECT</p>
+
+    <p>POWERED BY TEACHABLE MACHINE</p>
+
+    <p>© 2026 FINDER.</p>
+
+    <a href="#home">BACK TO TOP ↑</a>
+
+  </footer>
+
+</body>
+
+</html>
